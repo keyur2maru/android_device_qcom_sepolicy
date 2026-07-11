@@ -41,3 +41,7 @@ system_internal_prop(vendor_wigig_core_prop)
 system_internal_prop(vendor_fst_prop)
 
 system_internal_prop(ctl_dpmd_prop)
+# NOTE: vendor_persist_camera_prop is declared in qva/public/property.te (plat-public)
+# so BOTH the plat policy (qva/private domains use it) and the VENDOR policy
+# (legacy/vendor/common/gmscore_app.te etc. use it) can see it. It must NOT be
+# declared here (plat-private) — vendor_sepolicy can't see plat-private decls.

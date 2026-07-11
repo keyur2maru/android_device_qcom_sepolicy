@@ -34,3 +34,12 @@ system_restricted_prop(vendor_bt_prop)
 system_public_prop(vendor_sys_video_prop)
 
 system_restricted_prop(vendor_wlc_prop)
+
+# Camera privapp allowlist property (persist.vendor.camera.privapp.list), labeled in
+# qva/private/property_contexts and read via get_prop() by both plat domains
+# (cameraserver/priv_app/untrusted_app in qva/private) and vendor domains
+# (gmscore_app/qtelephony/untrusted_app in legacy/vendor/common). Declared here in
+# plat-PUBLIC (SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS, exported to vendor) so vendor_sepolicy
+# can see it too — declaring it in qva/private only made it visible to plat/recovery,
+# not to vendor_sepolicy.unversioned.cil. Matches the sibling vendor_* props here.
+system_public_prop(vendor_persist_camera_prop)
