@@ -34,6 +34,13 @@ vendor_internal_prop(vendor_ctl_qcrild_prop);
 vendor_restricted_prop(vendor_tee_listener_prop);
 vendor_internal_prop(vendor_ctl_vendor_rild_prop);
 
+# xtra-daemon control property, read by the vendor 'location' domain
+# (get_prop(location, xtra_control_prop) in location.te). Its type was never
+# declared in this (partial) device tree -> recovery_sepolicy.cil failed with
+# "unknown type xtra_control_prop". Declared as a vendor internal prop to match
+# the sibling vendor_ctl_* control properties above.
+vendor_internal_prop(xtra_control_prop);
+
 # property for LKCore ctl start
 vendor_restricted_prop(vendor_ctl_LKCore_prop);
 
