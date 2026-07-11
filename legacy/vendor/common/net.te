@@ -25,4 +25,14 @@
 # OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
 # IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-allow netdomain self:icmp_socket create_socket_perms;
+# (removed) The legacy-QCOM `allow netdomain self:icmp_socket create_socket_perms;` is
+# redundant AND harmful on AOSP-17. The platform already grants this in plat-PRIVATE
+# system/sepolicy/private/net.te:30:
+#   allow { netdomain -pcc_component } self:{ icmp_socket udp_socket rawip_socket } create_socket_perms;
+# to every netdomain (vendor domains included, at runtime when vendor+plat combine),
+# correctly EXCLUDING pcc_component (Private Compute Core), which a plat neverallow
+# (private/pcc_component.te:366) forbids from icmp/udp/rawip sockets. The un-excluded QCOM
+# grant re-added pcc_component -> neverallow violation in the monolithic recovery and
+# precompiled_sepolicy policies (precompiled reuses the vendor.cil, so a target_recovery
+# m4 guard can't fix it; the vendor-only policy also can't name the plat-private type).
+# Dropping it entirely is correct — the capability is fully provided by the platform.
